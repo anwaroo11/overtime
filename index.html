@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>حاسبة الأوفر تايم</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Tahoma", Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top, #2f4057, transparent 35%),
+      linear-gradient(135deg, #111827, #1f2937);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 26px;
+    padding: 26px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  .header p {
+    margin: 10px 0 0;
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+
+  .month-box {
+    background: rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 18px;
+    text-align: center;
+    color: #e5e7eb;
+  }
+
+  .month-box strong {
+    color: #facc15;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e5e7eb;
+    font-size: 14px;
+  }
+
+  input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.12);
+    color: white;
+    font-size: 18px;
+    outline: none;
+    margin-bottom: 16px;
+  }
+
+  input::placeholder {
+    color: #9ca3af;
+  }
+
+  input:focus {
+    border-color: #facc15;
+    box-shadow: 0 0 0 3px rgba(250,204,21,0.15);
+  }
+
+  button {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #111827;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  button:hover {
+    transform: translateY(-1px);
+  }
+
+  .results {
+    margin-top: 22px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .card span {
+    display: block;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .card strong {
+    font-size: 24px;
+    color: #fff;
+  }
+
+  .total {
+    background: linear-gradient(135deg, rgba(250,204,21,0.25), rgba(245,158,11,0.18));
+    border-color: rgba(250,204,21,0.35);
+  }
+
+  .note {
+    margin-top: 16px;
+    color: #9ca3af;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.7;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="header">
+    <h1>حاسبة الأوفر تايم</h1>
+    <p>تحسب الراتب اليومي، الساعة، وساعات الأوفر تايم تلقائيًا حسب أيام الشهر الحالي</p>
+  </div>
+
+  <div class="month-box" id="monthInfo"></div>
+
+  <label>الراتب الأساسي</label>
+  <input type="number" id="salary" placeholder="مثال: 3000">
+
+  <label>عدد ساعات الأوفر تايم</label>
+  <input type="number" id="hours" placeholder="مثال: 8">
+
+  <button onclick="calculate()">احسب الآن</button>
+
+  <div class="results" id="results"></div>
+
+  <div class="note">
+    الحسبة: الراتب الأساسي ÷ عدد أيام الشهر ÷ 8 × 1.5
+  </div>
+</div>
+
+<script>
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const monthName = today.toLocaleDateString("ar-SA", {
+    month: "long",
+    year: "numeric"
+  });
+
+  document.getElementById("monthInfo").innerHTML =
+    `الشهر الحالي: <strong>${monthName}</strong><br>عدد أيام الشهر: <strong>${daysInMonth}</strong> يوم`;
+
+  function formatMoney(num) {
+    return num.toLocaleString("ar-SA", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function calculate() {
+    const salary = Number(document.getElementById("salary").value);
+    const hours = Number(document.getElementById("hours").value);
+
+    if (!salary || !hours) {
+      document.getElementById("results").innerHTML = `
+        <div class="card">
+          <strong>اكتب الراتب وعدد الساعات</strong>
+        </div>
+      `;
+      return;
+    }
+
+    const daily = salary / daysInMonth;
+    const hourly = daily / 8;
+    const overtimeHour = hourly * 1.5;
+    const totalOvertime = overtimeHour * hours;
+
+    document.getElementById("results").innerHTML = `
+      <div class="card">
+        <span>راتب اليوم</span>
+        <strong>${formatMoney(daily)} ريال</strong>
+      </div>
+
+      <div class="card">
+        <span>سعر الساعة الأساسي</span>
+        <strong>${formatMoney(hourly)} ريال</strong>
+      </div>
+
+      <div class="card">
+        <span>سعر ساعة الأوفر تايم</span>
+        <strong>${formatMoney(overtimeHour)} ريال</strong>
+      </div>
+
+      <div class="card total">
+        <span>إجمالي الأوفر تايم</span>
+        <strong>${formatMoney(totalOvertime)} ريال</strong>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
