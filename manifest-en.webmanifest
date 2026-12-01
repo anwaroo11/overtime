@@ -1,1 +1,1 @@
-{"name":"Dawami","short_name":"Dawami","lang":"en","dir":"ltr","start_url":"./?lang=en","scope":"./","id":"./?lang=en","display":"standalone","background_color":"#f0f4f7","theme_color":"#101f30"}
+{"name":"Dawami","short_name":"Dawami","lang":"en","dir":"ltr","start_url":"./?lang=en","scope":"./","id":"./?lang=en","display":"standalone","background_color":"#f0f4f7","theme_color":"#101f30","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
